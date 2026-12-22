@@ -1,0 +1,47 @@
+{
+  "input_rows": 3965,
+  "duplicate_rows_dropped": 0,
+  "rows_dropped_missing_core": 0,
+  "output_rows": 3965,
+  "core_columns_checked": [
+    "latitude",
+    "time_index",
+    "level_index",
+    "longitude"
+  ],
+  "missing_optional_values": {
+    "u": 0,
+    "v": 0,
+    "t": 0,
+    "z": 0,
+    "wind_speed": 0
+  },
+  "missing_optional_values_action": "Reported only; no values were fabricated.",
+  "outliers": {
+    "outlier_latitude": 0,
+    "outlier_longitude": 0,
+    "outlier_temperature": 0,
+    "outlier_negative_wind": 0,
+    "total_quality_flagged_rows": 0
+  },
+  "outlier_action": "Flagged only; no outlier rows were deleted.",
+  "columns": [
+    "time_index",
+    "level_index",
+    "latitude",
+    "longitude",
+    "u",
+    "v",
+    "wind_speed",
+    "t",
+    "z",
+    "outlier_latitude",
+    "outlier_longitude",
+    "outlier_temperature",
+    "outlier_negative_wind",
+    "quality_flag"
+  ],
+  "input_file": "C:\\Users\\rubik\\Desktop\\weather\\india_weather_t0_l0.csv",
+  "output_file": "C:\\Users\\rubik\\Desktop\\weather\\india_weather_cleaned.csv",
+  "summary_file": "C:\\Users\\rubik\\Desktop\\weather\\india_weather_cleaning_summary.json"
+}

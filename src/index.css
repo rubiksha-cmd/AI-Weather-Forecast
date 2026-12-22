@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-obsidian-950 text-slate-200 font-sans antialiased;
+}
+
+/* Radar gridline backdrop */
+.radar-grid {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.glass {
+  @apply rounded-xl border border-violet-500/15 bg-obsidian-850/70 shadow-glass backdrop-blur-md;
+}
+
+.glass-hover {
+  @apply transition-colors duration-200 hover:border-violet-500/35 hover:bg-obsidian-800/80;
+}
+
+/* Range sliders */
+input[type='range'] {
+  @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-obsidian-700 accent-violet-500;
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #a78bfa;
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.7);
+}
+
+/* Leaflet dark styling */
+.leaflet-container {
+  background: #0b0714;
+  font-family: 'JetBrains Mono', monospace;
+}
+.leaflet-control-attribution {
+  background: rgba(11, 7, 20, 0.8) !important;
+  color: #64748b !important;
+  font-size: 9px !important;
+}
+.leaflet-control-attribution a {
+  color: #8b5cf6 !important;
+}
+.leaflet-bar,
+.leaflet-bar a {
+  background: #1a1230 !important;
+  color: #c4b5fd !important;
+  border-color: rgba(139, 92, 246, 0.3) !important;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #140d24;
+  color: #e2e8f0;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+.leaflet-popup-content {
+  font-size: 11px;
+  margin: 10px 12px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #100a1c;
+}
+::-webkit-scrollbar-thumb {
+  background: #322455;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7c3aed;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.radar-sweep {
+  animation: sweep 4s linear infinite;
+  transform-origin: center;
+}
