@@ -15,7 +15,7 @@ function autoRole(col: string): string {
   if (/^lat/.test(c)) return 'latitude';
   if (/^lon/.test(c)) return 'longitude';
   if (/level|press|hpa/.test(c)) return 'level_hpa';
-  if (/wind|ws/.test(c)) return 'wind_speed';
+  if (/wind|wind_kt|ws/.test(c)) return 'wind_speed';
   if (/^u$|_u$|ugrd/.test(c)) return 'u';
   if (/^v$|_v$|vgrd/.test(c)) return 'v';
   if (/^t$|temp/.test(c)) return 't';
@@ -35,6 +35,8 @@ type Loaded = { name: string; rows: number; columns: string[]; preview: Record<s
 const BUNDLED_DATASETS = [
   { name: 'ind-dataset.xlsx', label: 'India Weather Dataset', description: 'Surface grid · 3,965 rows' },
   { name: 'ind-dataset2.xlsx', label: 'India Weather Dataset 2', description: '825 hPa level · 3,965 rows' },
+  { name: 'data4t.xlsx', label: 'Cleaned Weather Grid', description: 'Cleaned surface grid · 1,682 rows' },
+  { name: 'data3.csv.xlsx', label: 'North Indian Cyclone Tracks', description: 'IBTrACS cleaned tracks · 10,123 rows' },
 ] as const;
 
 export default function DatasetStudio() {
