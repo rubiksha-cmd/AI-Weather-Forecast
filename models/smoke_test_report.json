@@ -1,0 +1,207 @@
+{
+  "generated_at_utc": "2026-12-28T16:02:06Z",
+  "bundle_dir": "models",
+  "all_passed": true,
+  "datasets": {
+    "cyclone": {
+      "dataset": "Cyclone Wind",
+      "bundle": "cyclone_wind_model.joblib",
+      "model_name": "HistGradientBoostingRegressor",
+      "required_bundle_keys_present": true,
+      "features_match": true,
+      "missing_column_rejection": {
+        "passed": true,
+        "n_features_tested": 10,
+        "rejected": [
+          "LAT",
+          "LON",
+          "PRES_MB",
+          "DIST2LAND",
+          "MOVE_SPEED_KMH",
+          "DLAT_3H",
+          "DLON_3H",
+          "move_dir_sin",
+          "move_dir_cos",
+          "is_stationary"
+        ],
+        "unexpectedly_accepted": [],
+        "error_types": {
+          "LAT": "ValueError",
+          "LON": "ValueError",
+          "PRES_MB": "ValueError",
+          "DIST2LAND": "ValueError",
+          "MOVE_SPEED_KMH": "ValueError",
+          "DLAT_3H": "ValueError",
+          "DLON_3H": "ValueError",
+          "move_dir_sin": "ValueError",
+          "move_dir_cos": "ValueError",
+          "is_stationary": "ValueError"
+        }
+      },
+      "finite_outputs": {
+        "passed": true,
+        "n": 14,
+        "min": 20.751776565997474,
+        "max": 48.90644260673989
+      },
+      "non_negative_clamp": {
+        "passed": true,
+        "min_prediction": 20.751776565997474,
+        "floor": 0.0
+      },
+      "single_vs_batch": {
+        "passed": true,
+        "n_rows": 14,
+        "max_abs_diff": 0.0
+      },
+      "clamp_layer": {
+        "passed": true,
+        "raw_probe_count": 22,
+        "raw_probe_min": 14.740270398788486,
+        "raw_probe_negative_count": 0,
+        "clamped_probe_min": 14.740270398788486,
+        "inverse_clip_probe_input": [
+          -100.0,
+          -1e-09,
+          0.0,
+          2.5,
+          123.0
+        ],
+        "inverse_clip_probe_output": [
+          0.0,
+          0.0,
+          0.0,
+          2.5,
+          123.0
+        ]
+      },
+      "passed": true
+    },
+    "grid": {
+      "dataset": "Grid Wind",
+      "bundle": "grid_wind_model.joblib",
+      "model_name": "RandomForestRegressor",
+      "required_bundle_keys_present": true,
+      "features_match": true,
+      "missing_column_rejection": {
+        "passed": true,
+        "n_features_tested": 5,
+        "rejected": [
+          "level_id",
+          "latitude",
+          "longitude",
+          "t",
+          "z"
+        ],
+        "unexpectedly_accepted": [],
+        "error_types": {
+          "level_id": "ValueError",
+          "latitude": "ValueError",
+          "longitude": "ValueError",
+          "t": "ValueError",
+          "z": "ValueError"
+        }
+      },
+      "finite_outputs": {
+        "passed": true,
+        "n": 14,
+        "min": 1.5255396840575393,
+        "max": 6.481425988525009
+      },
+      "non_negative_clamp": {
+        "passed": true,
+        "min_prediction": 1.5255396840575393,
+        "floor": 0.0
+      },
+      "single_vs_batch": {
+        "passed": true,
+        "n_rows": 14,
+        "max_abs_diff": 2.6645352591003757e-15
+      },
+      "clamp_layer": {
+        "passed": true,
+        "raw_probe_count": 10,
+        "raw_probe_min": 2.0663017978750013,
+        "raw_probe_negative_count": 0,
+        "clamped_probe_min": 2.066301797875002,
+        "inverse_clip_probe_input": [
+          -100.0,
+          -1e-09,
+          0.0,
+          2.5,
+          123.0
+        ],
+        "inverse_clip_probe_output": [
+          0.0,
+          0.0,
+          0.0,
+          2.5,
+          123.0
+        ]
+      },
+      "passed": true
+    },
+    "surface": {
+      "dataset": "Surface Wind",
+      "bundle": "surface_wind_model.joblib",
+      "model_name": "RandomForestRegressor",
+      "required_bundle_keys_present": true,
+      "features_match": true,
+      "missing_column_rejection": {
+        "passed": true,
+        "n_features_tested": 4,
+        "rejected": [
+          "latitude",
+          "longitude",
+          "t",
+          "z"
+        ],
+        "unexpectedly_accepted": [],
+        "error_types": {
+          "latitude": "ValueError",
+          "longitude": "ValueError",
+          "t": "ValueError",
+          "z": "ValueError"
+        }
+      },
+      "finite_outputs": {
+        "passed": true,
+        "n": 13,
+        "min": 4.5462192273943565,
+        "max": 20.962065936281324
+      },
+      "non_negative_clamp": {
+        "passed": true,
+        "min_prediction": 4.5462192273943565,
+        "floor": 0.0
+      },
+      "single_vs_batch": {
+        "passed": true,
+        "n_rows": 13,
+        "max_abs_diff": 1.0658141036401503e-14
+      },
+      "clamp_layer": {
+        "passed": true,
+        "raw_probe_count": 10,
+        "raw_probe_min": 5.818303534950003,
+        "raw_probe_negative_count": 0,
+        "clamped_probe_min": 5.818303534950002,
+        "inverse_clip_probe_input": [
+          -100.0,
+          -1e-09,
+          0.0,
+          2.5,
+          123.0
+        ],
+        "inverse_clip_probe_output": [
+          0.0,
+          0.0,
+          0.0,
+          2.5,
+          123.0
+        ]
+      },
+      "passed": true
+    }
+  }
+}
