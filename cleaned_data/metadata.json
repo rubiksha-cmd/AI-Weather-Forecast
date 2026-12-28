@@ -1,0 +1,250 @@
+{
+  "generated_by": "clean_datasets.py",
+  "originals_modified": false,
+  "audit_command": "python3 audit_datasets.py --cleaned",
+  "datasets": {
+    "cyclone": {
+      "file": "clean_cyclone.csv",
+      "rows_before": 10123,
+      "rows_after": 10123,
+      "cols_before": 19,
+      "cols_after": 17,
+      "columns": [
+        "SID",
+        "TRACK_ID",
+        "SEASON",
+        "ISO_TIME",
+        "is_interpolated",
+        "LAT",
+        "LON",
+        "PRES_MB",
+        "DIST2LAND",
+        "MOVE_DIR_DEG",
+        "MOVE_SPEED_KMH",
+        "DLAT_3H",
+        "DLON_3H",
+        "is_stationary",
+        "move_dir_sin",
+        "move_dir_cos",
+        "wind_speed_kt"
+      ],
+      "feature_columns": [
+        "LAT",
+        "LON",
+        "PRES_MB",
+        "DIST2LAND",
+        "MOVE_DIR_DEG",
+        "MOVE_SPEED_KMH",
+        "DLAT_3H",
+        "DLON_3H",
+        "is_stationary",
+        "move_dir_sin",
+        "move_dir_cos"
+      ],
+      "metadata_columns": [
+        "SID",
+        "TRACK_ID",
+        "SEASON",
+        "ISO_TIME",
+        "is_interpolated"
+      ],
+      "target": "wind_speed_kt",
+      "target_units": "knots (raw WIND_KT, not scaled to [0,1])",
+      "dropped_columns": [
+        "WIND_SRC",
+        "WIND_KT",
+        "WIND_KT_FILLED",
+        "PRES_MB_FILLED",
+        "IMD_GRADE",
+        "LANDFALL",
+        "NAME"
+      ],
+      "rows_dropped": 0,
+      "nulls_after": {
+        "PRES_MB": 2073,
+        "DLAT_3H": 312,
+        "DLON_3H": 312
+      },
+      "expected_structural_nulls": {
+        "PRES_MB": 2073,
+        "DLAT_3H": 312,
+        "DLON_3H": 312
+      },
+      "rows_affected": {
+        "interpolated_target_rows_flagged": 387,
+        "stationary_rows_filled_dir_0": 435,
+        "first_row_deltas_set_nan_track_first": 312,
+        "first_row_deltas_set_nan_sid_first": 303,
+        "first_row_deltas_set_nan_union": 312,
+        "sids_with_multiple_track_ids": 9
+      },
+      "notes": [
+        "wind_speed_kt = WIND_KT.astype(float): raw knots, range 3-140; never cast boolean WIND_KT_FILLED to 0/1.",
+        "Legacy boolean PRES_MB_FILLED and WIND_KT_FILLED were dropped. Numeric PRES_MB (hPa) is kept with 2073 nulls intact for train-fold-only imputation.",
+        "is_interpolated (WIND_SRC == 'interpolated') is metadata only: 387 rows / 41 storms. Exclude from test; prefer excluding from training or report separately.",
+        "MOVE_DIR_DEG: 435 stationary rows (MOVE_SPEED_KMH == 0) filled with 0.0 and flagged is_stationary=1; all other rows is_stationary=0. No MOVE_DIR_DEG nulls remain.",
+        "DLAT_3H and DLON_3H set to NaN on the first row of every SID and every TRACK_ID segment break (cross-storm/segment carry-over removed). NaN is intentional; impute in train folds or drop first rows consistently.",
+        "move_dir_sin and move_dir_cos are sin/cos of MOVE_DIR_DEG in radians.",
+        "SID, TRACK_ID, SEASON, ISO_TIME and is_interpolated are metadata/grouping only and must NOT be used as model features. Split by SID and time-order by SEASON; fit imputers/scalers on train folds only.",
+        "Dropped leakage/provenance columns: WIND_SRC, WIND_KT, WIND_KT_FILLED, PRES_MB_FILLED, IMD_GRADE, LANDFALL, NAME."
+      ]
+    },
+    "grid": {
+      "file": "clean_grid.csv",
+      "rows_before": {
+        "ind-dataset.xlsx": 3965,
+        "ind-dataset2.xlsx": 3965,
+        "combined": 7930
+      },
+      "rows_after": 7930,
+      "cols_before": {
+        "ind-dataset.xlsx": 9,
+        "ind-dataset2.xlsx": 10
+      },
+      "cols_after": 6,
+      "columns": [
+        "level_id",
+        "latitude",
+        "longitude",
+        "t",
+        "z",
+        "wind_speed"
+      ],
+      "feature_columns": [
+        "level_id",
+        "latitude",
+        "longitude",
+        "t",
+        "z"
+      ],
+      "metadata_columns": [],
+      "target": "wind_speed",
+      "target_units": "m/s",
+      "units": {
+        "t": "K (Kelvin)",
+        "z": "geopotential m^2/s^2 (ERA5 convention; divide by 9.80665 for geopotential metres)",
+        "wind_speed": "m/s",
+        "latitude": "degrees_north",
+        "longitude": "degrees_east"
+      },
+      "dropped_columns": [
+        "u",
+        "v",
+        "time_index",
+        "time",
+        "level_index",
+        "level_hpa"
+      ],
+      "rows_dropped": 0,
+      "qa_wind_speed_vs_hypot": {
+        "max_abs_diff_l0": 1.2223281853351864e-06,
+        "max_abs_diff_l1": 1.0346962220353362e-06
+      },
+      "level_id_map": {
+        "l0_hpa_unconfirmed": {
+          "source_file": "ind-dataset.xlsx",
+          "sheet": "india_weather_t0_l0",
+          "original_level_index": 0,
+          "level_hpa": null,
+          "note": "Pressure level not stated in the file. z/g ~1432-1590 gpm is consistent with ~850 hPa but UNCONFIRMED."
+        },
+        "l1_825hpa": {
+          "source_file": "ind-dataset2.xlsx",
+          "sheet": "india_t0_l1",
+          "original_level_hpa": 825,
+          "level_hpa": 825,
+          "note": "Pressure level stated as 825 hPa by level_hpa; z/g ~1679-1830 gpm."
+        }
+      },
+      "by_level": [
+        {
+          "level_id": "l0_hpa_unconfirmed",
+          "rows": 3965,
+          "lat_min": 6.0,
+          "lat_max": 38.0,
+          "lon_min": 68.0,
+          "lon_max": 98.0
+        },
+        {
+          "level_id": "l1_825hpa",
+          "rows": 3965,
+          "lat_min": 6.0,
+          "lat_max": 38.0,
+          "lon_min": 68.0,
+          "lon_max": 98.0
+        }
+      ],
+      "notes": [
+        "u and v were dropped after QA confirmed wind_speed == hypot(u, v) to < 1e-4 (they are target leakage). They are not in clean_grid.csv.",
+        "Levels are kept separate via string level_id labels; numeric 0 (index) and 825 (hPa) were NOT mixed into one numeric column. Original level_index / level_hpa columns were dropped.",
+        "l0 pressure level is unconfirmed (level_index=0 only; z/g ~1432-1590 gpm). Document or confirm with the data provider before describing it as 850 hPa.",
+        "time_index (constant 0) and time (constant '2026-01-01T00:00:00.000000000' in l1 only, absent in l0) were dropped: each source file is a single snapshot with no chronological ordering.",
+        "t is Kelvin; z is geopotential m^2/s^2 (not metres or hPa); wind_speed is m/s. No nulls; 0 duplicate (level_id, latitude, longitude) keys.",
+        "Split readiness: use spatial-block splits across latitude/longitude and keep blocks intact across both levels; fit any scalers on train folds only."
+      ]
+    },
+    "surface": {
+      "file": "clean_surface.csv",
+      "rows_before": 1682,
+      "rows_after": 1625,
+      "cols_before": 7,
+      "cols_after": 5,
+      "columns": [
+        "latitude",
+        "longitude",
+        "t",
+        "z",
+        "wind_speed"
+      ],
+      "feature_columns": [
+        "latitude",
+        "longitude",
+        "t",
+        "z"
+      ],
+      "metadata_columns": [],
+      "target": "wind_speed",
+      "target_units": "m/s",
+      "units": {
+        "t": "K (Kelvin)",
+        "z": "geopotential m^2/s^2 (ERA5 convention; divide by 9.80665 for geopotential metres)",
+        "wind_speed": "m/s",
+        "latitude": "degrees_north",
+        "longitude": "degrees_east"
+      },
+      "dropped_columns": [
+        "u",
+        "v"
+      ],
+      "rows_dropped": 57,
+      "qa_wind_speed_vs_hypot": {
+        "max_abs_diff": 2.432033674892864e-06
+      },
+      "pole_collapse": {
+        "rows_before": 58,
+        "rows_after": 1,
+        "dropped": 57,
+        "kept_first_row_longitude": -180.0,
+        "kept_row": {
+          "latitude": 90.0,
+          "wind_speed": 0.00088474667,
+          "t": 247.70512,
+          "z": 11996.137
+        },
+        "longitude_note": "At latitude=90 all longitudes are the same physical point; longitude=-180.0 is arbitrary."
+      },
+      "by_latitude_rows": {
+        "min": 1,
+        "max": 58
+      },
+      "notes": [
+        "u and v were dropped after QA confirmed wind_speed == hypot(u, v) to < 1e-4 (they are target leakage). They are not in clean_surface.csv.",
+        "58 identical rows at latitude=90 were collapsed to 1 row (first occurrence, longitude=-180.0); 57 redundant rows dropped. 1682 -> 1625 rows.",
+        "NO TIMESTAMP: data4t.xlsx is a single global snapshot with no time/time_index/ISO_TIME column; it cannot be chronologically aligned with Grid or split by time.",
+        "z CAVEAT: z/g = 952-1626 gpm (z = 9332.5-15947.9 m^2/s^2), which resembles ~850 hPa geopotential rather than true surface elevation (ocean surface geopotential should be near 0). The vertical level is unverified; confirm with the data provider before treating this as a true 'surface' field.",
+        "Units: t is Kelvin; z is geopotential m^2/s^2 (not metres or hPa); wind_speed is m/s. No nulls; 0 duplicate (latitude, longitude) keys. Grid is 6.25-degree global; differs from the 0.5-degree India Grid.",
+        "Split readiness: use spatial-block splits (latitude/longitude) and fit any scalers on train folds only."
+      ]
+    }
+  }
+}
